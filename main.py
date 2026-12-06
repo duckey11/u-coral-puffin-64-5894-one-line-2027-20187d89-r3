@@ -20,6 +20,10 @@ def main():
     if sentence != sentence.strip():
         print("error: sentence has leading or trailing whitespace", file=sys.stderr)
         return 1
+    topics = ("bitcoin", "gold", "ai")
+    if not any(topic in sentence.lower() for topic in topics):
+        print("error: sentence must mention a bounty topic", file=sys.stderr)
+        return 1
 
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     output_dir_abs = os.path.abspath(output_dir)
